@@ -20,12 +20,5 @@ copy of the initial request. The published copy restores the original two
 messages, checked against their saved hash. The tool result and follow-up
 answer are kept separately. The original local records were not overwritten.
 
-Before publication, the files were reviewed for personal information and
-scanned with Gitleaks. Targeted searches also checked for local paths, contact
-details, credentials and machine identifiers. No such information was found,
-although these checks cannot guarantee that every possible pattern would be
-detected. Commits use a generic author identity rather than a personal email.
-The repository owner's GitHub account is still visible.
-
 The checksums in `manifest.json` let readers check whether files have changed.
 They do not provide a digital signature or independent verification of the tests.
