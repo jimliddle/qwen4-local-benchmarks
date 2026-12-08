@@ -1,0 +1,16 @@
+{
+  "primary_cases": 48,
+  "initial_payloads_and_hashes_verified": true,
+  "review_entries_present": true,
+  "off_modes_no_reasoning": true,
+  "owned_servers_report_stopped": true,
+  "original_tool_request_logging_aliases": [
+    "qwen38-off/tool-off-17",
+    "qwen38-low/tool-off-17",
+    "qwen4-off/tool-off-17"
+  ],
+  "originals_modified": false,
+  "minimum_sampled_available_gib": 35.66813659667969,
+  "maximum_pressure": 1,
+  "completed_requests_with_cached_tokens": 0
+}

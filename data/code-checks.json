@@ -1,0 +1,38 @@
+{
+  "qwen38-off": {
+    "executed": true,
+    "ordinary_tests_passed": 6,
+    "ordinary_tests_total": 6,
+    "all_passed": true,
+    "unhashable_items": "TypeError: requires hashable items",
+    "supplied_assertions_present": 2,
+    "supplied_assertions_executed": false
+  },
+  "qwen4-low": {
+    "executed": true,
+    "ordinary_tests_passed": 6,
+    "ordinary_tests_total": 6,
+    "all_passed": true,
+    "unhashable_items": "TypeError: requires hashable items",
+    "supplied_assertions_present": 2,
+    "supplied_assertions_executed": false
+  },
+  "qwen4-off": {
+    "executed": true,
+    "ordinary_tests_passed": 6,
+    "ordinary_tests_total": 6,
+    "all_passed": true,
+    "unhashable_items": "TypeError: requires hashable items",
+    "supplied_assertions_present": 2,
+    "supplied_assertions_executed": false
+  },
+  "qwen38-low": {
+    "executed": true,
+    "ordinary_tests_passed": 6,
+    "ordinary_tests_total": 6,
+    "all_passed": true,
+    "unhashable_items": "TypeError: requires hashable items",
+    "supplied_assertions_present": 2,
+    "supplied_assertions_executed": false
+  }
+}
