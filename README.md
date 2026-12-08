@@ -49,7 +49,6 @@ once, or cloud models. These results cannot establish an overall model ranking.
 - [Measurements for each response](data/metrics.json)
 - [Recorded code checks](data/code-checks.json)
 - [Original local audit summary](data/audit.json)
-- [What was included and left out](PRIVACY.md)
 - [Sources and attribution](NOTICE.md)
 
 Run the offline checks with Python 3.9 or later. No extra packages, model,
