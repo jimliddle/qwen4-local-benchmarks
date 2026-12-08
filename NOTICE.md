@@ -8,15 +8,15 @@
 - The two maths cases are drawn from MATH-500:
   https://huggingface.co/datasets/HuggingFaceH4/MATH-500.
   Original problem identifiers are retained in `data/cases.json`.
-  These are familiar public problems, not newly created or held-out tests.
-- Business scenarios, the tool record and the coding prompt are synthetic
-  fixtures. The writing task uses a frozen natural-writing instruction text,
-  preserved inside its request messages. It is not an authorship-detector test.
+  They are public problems and may have appeared in model training data.
+- The business scenarios, tool record and coding prompt were created for
+  testing. The writing task used the natural-writing instructions saved at
+  the time, included in its request messages. No authorship detector was used.
 
-Model outputs are reproduced as evaluation evidence, including errors. They
-are not professional advice or verified factual reporting. References within
-fictional excerpts are part of those excerpts, not real news citations.
+The recorded answers include the models' errors. Do not use them as professional
+advice or factual reporting. News references in the fictional excerpts were
+invented as part of the test.
 
 No model weights, runtime binaries or third-party service credentials are
-distributed here. Third-party materials retain their respective terms; this
-publication does not relicense those materials.
+distributed here. Third-party materials keep their existing terms, which are
+unchanged by publication in this repository.

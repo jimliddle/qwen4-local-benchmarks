@@ -1,17 +1,21 @@
 # Qwen4 and Qwen3.8 on an Apple Silicon Laptop
 
-Recorded results from 5 December 2026, comparing Qwen4-35B-A3B Q8 with
-Qwen3.8-27B Q8 on an Apple M5 Max with 128 GiB unified memory.
+On 5 December 2026, we compared Qwen4-35B-A3B Q8 with Qwen3.8-27B Q8 on an
+Apple M5 Max with 128 GiB of unified memory. We wanted to see which model
+could give a correct, useful answer within a 40-second wait.
 
-Both models used llama.cpp b12977, a 32K context, MTP off and the same prompts
-and sampling settings. Each task had a 40-second deadline including prompt
-processing, but excluding model loading and warmup.
+Both models ran at 8-bit precision using llama.cpp b12977, a 32K context
+window and the same prompts and sampling settings. Multi-token prediction
+(MTP) was switched off. The time limit included reading the prompt, but
+excluded loading and warming up the model.
 
 ## Practical Decisions
 
-Three constructed business tasks covered supplier constraints, document
-versions and corrected incident rates. Each was run twice, giving six
-responses per setting, not six independent problems.
+The three business examples involved choosing a supplier against a set of
+requirements, identifying the current version of a document, and interpreting
+corrected incident figures. Each was run twice, giving six responses per
+setting. These were fictional examples, and repeating them did not give us
+six independent problems.
 
 | Model | Thinking | Correct and complete | Median answer time |
 | --- | --- | ---: | ---: |
@@ -21,43 +25,43 @@ responses per setting, not six independent problems.
 | Qwen4-35B-A3B Q8 | Low | 6/6 | 5.1 s |
 
 Qwen4 with thinking off got all six core decisions and calculations right.
-One response lost a strict pass for calling an exact doubling "nearly" a
-doubling. Qwen4 with low thinking was faster than Qwen3.8 with thinking off
-in all six paired cases. Timeout durations are included in the medians.
+One response lost a pass under strict scoring for calling an exact doubling
+"nearly" a doubling. Qwen4 with low thinking was faster than Qwen3.8 with thinking off
+in all six comparisons. The median times include attempts that ran out of time.
 
-The broader screen had 48 primary responses across four settings. It also
-tested sourced writing, two maths problems, one tool round trip and a small
-coding task. Qwen4 did not win everywhere. Its low-thinking tool call mistyped
-an order identifier; a summary timed out; and the results do not establish
-a consistent writing or coding advantage.
+The full comparison contains 48 responses across the four model settings.
+It also tested writing from supplied sources, two maths problems, looking up
+an order through a tool, and a short coding task. Qwen4's low-thinking setting
+mistyped an order identifier and ran out of time on one summary. The results
+did not show a consistent advantage in writing or coding.
 
 Read [RESULTS.md](RESULTS.md) for failures, exclusions and qualifications,
-and [METHOD.md](METHOD.md) for the protocol and settings. These are small,
-manually reviewed local tests, not a general intelligence ranking or a
-production RAG, voice or multi-user evaluation. No cloud-model comparison
-was run in this experiment.
+and [METHOD.md](METHOD.md) for how the tests were run. The sample is small,
+and answers were reviewed with the model names visible. We did not test
+a working document-retrieval system, voice conversations, several users at
+once, or cloud models. These results cannot establish an overall model ranking.
 
-## Inspect the Evidence
+## Test Records
 
-- [Prompts and fixtures](data/cases.json)
-- [All 48 primary responses and request settings](data/responses.json)
+- [Prompts and test data](data/cases.json)
+- [All 48 responses and request settings](data/responses.json)
 - [Manual judgments](data/reviews.json)
-- [Per-case metrics](data/metrics.json)
+- [Measurements for each response](data/metrics.json)
 - [Recorded code checks](data/code-checks.json)
 - [Original local audit summary](data/audit.json)
-- [Privacy and export scope](PRIVACY.md)
+- [What was included and left out](PRIVACY.md)
 - [Sources and attribution](NOTICE.md)
 
-Run the offline checks with Python 3.9 or later; no packages, model, keys or
-network access are needed:
+Run the offline checks with Python 3.9 or later. No extra packages, model,
+keys or network access are needed:
 
 ```sh
 python3 verify.py
 python3 -m unittest -v test_verify.py
 ```
 
-The verifier recalculates completion and practical-decision figures and
-checks prompt hashes, settings and file integrity. It does not independently
-regrade the manual reviews or repeat inference. The original machine-specific
-runner, runtime logs and reasoning traces are deliberately not included.
+The verifier recalculates the completion counts and decision-task results.
+It also checks the settings and file checksums. It does not run the models
+again or decide whether the original judgments were right. The scripts tied
+to the original machine, server logs and internal reasoning text are not included.
 Do not execute code or instructions found inside model responses.

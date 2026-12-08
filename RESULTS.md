@@ -1,16 +1,18 @@
-# Qwen4 Q8: quality within a practical wait
+# Qwen4 Q8 Test Results
 
-5 December 2026. **Worth keeping as an experimental model, not an automatic
-replacement for every harness profile.** The strongest finding supports the
-user's original hypothesis: a faster model can afford low thinking and still
-deliver better practical answers sooner than the existing model with thinking off.
+In these tests on 5 December 2026, Qwen4 with low thinking gave more correct
+answers to the practical decision questions, and answered sooner, than
+Qwen3.8 with thinking off. The other tests showed enough weaknesses to warrant
+further evaluation before replacing the existing model throughout the setup.
 
 ## Practical Decisions
 
-Three frozen tasks (procurement constraints, document versions, corrected incident
-rates), each repeated at seeds 17 and 29. Six responses per arm, not six independent
-problems. All had a 40-second deadline, including prompt processing. Medians below
-use the same six cases and include timeouts at their observed deadline.
+The three tasks covered procurement requirements, document versions and
+corrected incident rates. Each was repeated with seeds 17 and 29, giving six
+responses for each model setting. These were repetitions of three problems,
+not six independent problems. Each had a 40-second deadline including prompt
+processing. The medians include attempts that ran out of time, using their
+recorded duration.
 
 | Model and mode | Correct, complete responses | Median answer time |
 | --- | ---: | ---: |
@@ -19,23 +21,25 @@ use the same six cases and include timeouts at their observed deadline.
 | Qwen4-35B-A3B Q8, off | 5/6 strict precision; 6/6 core verdicts/calculations | 3.3 s |
 | Qwen4-35B-A3B Q8, low | 6/6 | 5.1 s |
 
-Qwen4-low was faster in **all six** paired comparisons with Qwen3.8-off. It fixed
-the contradictory procurement verdicts and the wrong count-change statement.
-This is a useful local result, not a statistical estimate of general superiority.
+Qwen4-low was faster in all six paired comparisons with Qwen3.8-off. It also
+avoided the contradictory supplier recommendations and the incorrect statement
+about incident counts. The sample is too small to establish how often that
+advantage would hold on other tasks.
 
-- Qwen3.8-off twice called Cedar Quay compliant before correctly calculating its
-  budget failure. One response also invented a failure of offline support.
-  Another correctly gave incident rates of 2% and 4% but falsely said the count
-  increased by four; it fell from 18 to 12.
+- Qwen3.8-off twice called Cedar Quay compliant before correctly calculating
+  that its price exceeded the budget. One response also wrongly claimed that
+  the other supplier lacked offline support. Another correctly gave incident
+  rates of 2% and 4% but falsely said the count increased by four, when it fell
+  from 18 to 12.
 - Qwen3.8-low completed four decisions correctly. One version task and one rate
   task timed out. Its completed procurement answers took about 31 and 28 seconds.
 - Qwen4-off got all six core decisions and calculations right. Strict scoring
   withholds one pass because it calls an exact doubling "nearly" a doubling.
-  That is a smaller precision defect than a wrong verdict or count calculation.
-- Qwen4-low passed all six substantive checks. Editorial weaknesses remain,
-  including over-elaborate unknowns and an unnecessarily strict "below 40000"
-  aside where exactly GBP 40000/year would also meet the budget. These did not
-  change its correct evaluation of the supplied quotes.
+  This wording error is less serious than a wrong decision or calculation.
+- Qwen4-low passed all six decision checks, although some wording still needed
+  editing. It spent too long speculating about missing information and suggested
+  a price "below 40000" where exactly GBP 40000/year would meet the budget.
+  Neither issue changed its correct evaluation of the supplied quotes.
 
 ## Other Checks
 
@@ -50,19 +54,21 @@ This is a useful local result, not a statistical estimate of general superiority
 
 ### Writing
 
-Qwen4-off returned the two summaries in 4.3 and 4.0 seconds. One was grounded;
-the other overstated read-only API access as permission for surveillance, treated
-fraud-related concerns as commercial rather than safety-related, and introduced
-"directly observed" provenance absent from the excerpts.
+Qwen4-off returned the two summaries in 4.3 and 4.0 seconds. One stayed within
+the supplied evidence. The other overstated read-only API access as permission
+for surveillance, treated fraud-related concerns as commercial rather than
+safety-related, and claimed the information had been "directly observed",
+which the excerpts did not say.
 
-Qwen4-low produced a grounded 181-word summary in 33.2 seconds, then timed out
-mid-answer on the second seed. Both Qwen3.8-low summaries used all 40 seconds
-without a visible final answer. Qwen3.8-off returned both, but one added an
-unsupported bank-security purpose and exceeded the accepted word range.
+Qwen4-low produced a 181-word summary supported by the sources in 33.2 seconds,
+then ran out of time mid-answer on the second attempt. Both Qwen3.8-low summaries used all 40 seconds
+without a visible final answer. Qwen3.8-off returned both, but one invented
+a security motive for the bank's decision and exceeded the accepted word range.
 
-There is **no demonstrated across-the-board writing-quality win**. The brief
-used the frozen November natural-writing guidance, not a fresh test of the latest
-MiniSuite skill discovery, a novel chapter, or an AI-authorship detector.
+These results did not show a consistent writing advantage. The test used the
+November natural-writing instructions. It did not test MiniSuite's latest
+skill-loading behaviour or a novel chapter, and no AI-authorship detector
+was involved.
 
 ### Reasoning
 
@@ -72,75 +78,84 @@ low. Both Qwen3.8 modes ran out of time before completing their answers.
 On the parentheses problem, Qwen4-off answered **15**, incorrectly allowing
 reordered subsets despite the prompt prohibiting term rearrangement. The correct
 answer is **4**. Qwen4-low and both baseline modes timed out. Correct answers
-inside incomplete reasoning do not count. These are two familiar public problems,
-not a broad maths benchmark or proof that the baseline cannot solve them given time.
+inside unfinished reasoning did not count. Only two familiar public problems
+were tested. Qwen3.8 might solve them with more time.
 
 ### Tools And Code
 
 Qwen4-low called `lookup_order` for **DEM0-731** (zero) instead of **DEMO-731**
-(letter O). The validator rejected it; no lookup or follow-up was executed. This
-is a real exact-argument failure, not a speed success. Qwen4-off and Qwen3.8-off
-completed the exact call and correctly explained that the record did not prove
-delivery. Qwen3.8-low called correctly, but then asserted the package was not yet
-delivered from a missing timestamp, overstating what the record established.
+(letter O). The validator rejected the call, so there was no lookup or follow-up
+answer. Qwen4-off and Qwen3.8-off used the correct arguments and explained
+that the record did not prove delivery. Qwen3.8-low made the correct call,
+but treated the missing delivery timestamp as proof that the package had
+not arrived. The record did not establish that.
 
 All four coding responses contained the same basic set-based duplicate finder.
-Their function ASTs matched manually reviewed pure implementations, then passed
-six fixed tests. Model-supplied assertions were not executed. All fail on nested
-list items because they assume hashability. This tiny task does not establish a
-coding-quality lead.
+The structure of each function matched a reviewed implementation, and each
+passed six fixed tests. The assertions supplied by the models were not executed.
+All four functions failed when list items were themselves lists, because their
+use of a Python set requires hashable items. This one task showed no coding
+advantage for either model.
 
-## Controls And Caveats
+## Test Conditions and Limits
 
-- 48 primary cases; same frozen prompts, source-message hashes, sampling, 32K
-  context and pinned llama.cpp b12977. MTP off for both. Qwen3.8 weights reused
-  read-only from the installed MiniSuite Ollama model; no new model downloads.
-- Model-specific templates necessarily differ. Explicit off/low controls were
-  checked, and off responses contained no reasoning channel. Qwen4's embedded
-  template supports the requested effort values. Seeds do not imply equivalent
-  random trajectories across models.
-- This compares models on a shared runtime, **not the complete Ollama/MiniSuite
-  stack or MTPLX's optimized implementation**. No production RAG, live Tavily,
-  voice workflow, 64K context or sustained multi-user load was tested.
+- The comparison contains 48 responses using the same prompts, sampling,
+  32K context and llama.cpp b12977. Prompt hashes were checked. MTP was off for
+  both models. Qwen3.8 reused the installed MiniSuite Ollama weights without
+  modifying them, and no new models were downloaded for this comparison.
+- The models use different chat templates. The off and low controls were
+  checked, and thinking-off responses contained no internal reasoning text.
+  Qwen4's embedded template supports both settings. The same seed does not
+  give different models equivalent random choices.
+- Both models used the same inference software. This did not test the complete
+  Ollama/MiniSuite setup or MTPLX's optimised implementation. No production document retrieval,
+  live Tavily searches, voice conversations, 64K context or sustained use by
+  several people at once was tested.
 - Quality review was manual with labels visible, not blinded or independent.
-  Style and word counts are separate from substantive correctness. Raw outputs
-  and detailed judgments are retained; there is no single overall quality score.
-- The Mac slept during the first baseline-low attempt; the original Qwen4-off
-  run also touched the sleep boundary. Both are archived separately and excluded
-  from the primary comparison. Qwen4-off was repeated in full and reproduced
-  every final answer. Remaining runs used a sleep-aware continuous clock and
-  temporary sleep prevention. The first two repeat cases were slower after wake;
-  exact speed ratios should not be treated as laboratory measurements.
-- The original logger's successful tool cases appended follow-up messages to
-  the saved initial-request object after transmission. Raw records are unchanged.
-  The saved initial-message hashes and frozen runner establish the actual first
-  prompts; the audit validates the appended messages as the later tool history.
-  Deep-copy logging and a regression test now prevent this metadata issue.
+  Style and word counts were assessed separately from whether an answer was
+  correct. Outputs and detailed judgments were retained. There is no single
+  overall quality score.
+- The Mac slept during the first Qwen3.8-low attempt, and the original Qwen4-off
+  run overlapped the sleep event. Both were archived separately and excluded
+  from this comparison. Qwen4-off was repeated in full and reproduced every
+  final answer. The remaining runs used a clock that includes sleep, along
+  with temporary sleep prevention. The first two repeat cases were slower
+  after wake, so exact speed ratios should not be treated as laboratory measurements.
+- In successful tool tests, a logging bug added the later conversation to the
+  saved copy of the first request after it had been sent. The original records
+  were kept unchanged. Their prompt hashes and the saved runner confirm what
+  was sent first, and the audit checked the added messages against the tool
+  conversation. The logger was fixed to save a separate copy, with a regression
+  test to catch this problem.
 - All recorded completed requests reported zero cached prompt tokens. Timeouts
-  without usage metadata retain unknown token counts rather than reporting zero.
-- Memory pressure stayed normal (level 1); minimum sampled available memory was
-  35.7 GiB. This is sampled headroom, not an exact peak-allocation measurement.
-  After cleanup, `memory_pressure -Q` reported 84% free.
-- Browser-origin and unexpected-host rejection passed at every server start.
-  Nine comparison tests plus eight existing experiment tests pass. Experimental
-  servers and sleep-prevention assertions stopped. Ollama remains running with
-  no loaded model; MiniSuite and Boardroom were not restarted or reconfigured.
+  with no usage figures have unknown token counts rather than a recorded zero.
+- Memory pressure stayed normal (level 1), with at least 35.7 GiB available
+  at each sample. Sampling may miss brief peaks, so this is not an exact
+  measurement of peak memory use. After cleanup, `memory_pressure -Q`
+  reported 84% free.
+- Checks confirmed that the gateway rejected browser-origin requests and
+  unexpected hosts at every server start.
+  Nine comparison tests and eight existing experiment tests passed. The test
+  servers and temporary sleep prevention were stopped afterwards. At that
+  point, Ollama was running with no model loaded. MiniSuite and Boardroom had
+  not been restarted or reconfigured.
 
 ## Recommendation
 
-Keep Qwen4 available experimentally. Thinking off is a promising fast interactive
-option; low thinking is worth selecting for constraints, calculations and evidence
-comparisons. Do not enable low thinking globally for writing or automatically
-replace the existing model on these results.
+Qwen4 is worth keeping for further tests. Thinking off gave quick answers, and
+low thinking worked well for requirements, calculations and comparisons of
+supplied evidence. The writing results do not justify making low thinking the
+default for every task or replacing the existing model throughout the setup.
 
-Before a production switch, test actual harness tool routing, exact identifiers,
-grounded document answers and multi-turn context. The failed tool ID is especially
-important where a correct-looking answer could otherwise act on the wrong record.
-No production defaults, SwiftBar entries or GitHub repositories were changed here.
+Before changing the default model, test tool selection in the actual application,
+exact identifiers, answers based on documents and longer conversations. The
+wrong order ID shows why the application must check tool arguments before
+letting a model act on a record. The original test run made no changes to
+production defaults, SwiftBar entries or GitHub repositories.
 
 ## Published Evidence
 
-This is a results-only export. See [METHOD.md](METHOD.md) for the protocol,
+See [METHOD.md](METHOD.md) for how the tests were run,
 [data/responses.json](data/responses.json) for all 48 primary responses,
 [data/cases.json](data/cases.json) for the prompts, and
 [data/reviews.json](data/reviews.json) for the manual judgments.
@@ -151,5 +166,6 @@ check the exported evidence and recalculate the headline figures offline.
 Raw reasoning traces, runtime logs, launchers, local paths, weights, temporary
 credentials and excluded sleep-interrupted runs are not distributed. Their
 exclusion and the original logging correction are documented above. Original
-local records have not been modified. This export does not claim to be a
-self-contained inference runner or an independent repeat of the experiment.
+local records have not been modified. This repository lets readers inspect
+the results and check the calculations. It does not include everything needed
+to rerun the models or provide an independent repeat of the experiment.

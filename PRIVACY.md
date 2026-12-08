@@ -1,31 +1,31 @@
-# Publication Scope
+# What Was Published
 
-This repository is a new, results-only export, not a copy of a working harness
-or its Git history. Inputs are synthetic evaluation fixtures and two public
-maths problems. Organisation names, order identifiers and document excerpts in
-the synthetic tests are fictional, not customer or personal records.
+This repository was created from selected benchmark files, with no application
+data or earlier Git history. The tests used fictional examples and two public
+maths problems. Organisation names, order identifiers and document excerpts
+in those examples do not refer to customers or personal records.
 
-Included fields are explicitly selected from the original records. They cover
-prompts, request settings, final or interrupted answers, tool function names
-and arguments, the fixed synthetic tool result, token counts, timing,
-completion flags, manual judgments and aggregate memory measurements.
+The published records contain prompts, settings, completed or interrupted
+answers, tool function names and arguments, and the fixed test record returned
+by the tool. They also include timings, token counts, completion status,
+review notes and memory measurements.
 
-Excluded material includes credentials, environment files, service launchers,
-model weights, binaries, machine/user paths, application data, conversations,
-RAG collections, raw reasoning traces, runtime logs, generated tool-call IDs
-and sleep-interrupted runs. The latter remain documented as exclusions.
+Credentials, environment files, service launchers, model weights, binaries,
+local user paths, personal conversations and document collections were left
+out. Server logs, internal reasoning text and generated tool-call IDs were
+also excluded. The runs affected by sleep are documented but not distributed.
 
-The successful tool cases had a logging alias that appended follow-up messages
-to the saved initial request. This export restores the initial two messages
-and checks them against the original prompt hash. The tool response and final
-answer are kept separately. No original local evidence was overwritten.
+A logging bug in the successful tool tests added later messages to the saved
+copy of the initial request. The published copy restores the original two
+messages, checked against their saved hash. The tool result and follow-up
+answer are kept separately. The original local records were not overwritten.
 
-Before publication, the export was reviewed for personal data and checked with
-Gitleaks plus targeted searches for local paths, contact details, credentials
-and machine identifiers. These checks reduce risk; they are not a guarantee
-against every possible sensitive-data pattern. The Git commit uses a generic
-author identity rather than a personal email address. Repository ownership is
-necessarily visible on GitHub.
+Before publication, the files were reviewed for personal information and
+scanned with Gitleaks. Targeted searches also checked for local paths, contact
+details, credentials and machine identifiers. No such information was found,
+although these checks cannot guarantee that every possible pattern would be
+detected. Commits use a generic author identity rather than a personal email.
+The repository owner's GitHub account is still visible.
 
-File hashes are listed in `manifest.json`. This detects accidental changes; it
-is not a digital signature or independent certification of the experiment.
+The checksums in `manifest.json` let readers check whether files have changed.
+They do not provide a digital signature or independent verification of the tests.
